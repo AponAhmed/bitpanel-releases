@@ -10,11 +10,14 @@ BitPanel is a self-hosted server management panel. This repository holds only it
 - Free HTTPS certificates from Let's Encrypt, renewed automatically
 - MariaDB databases, which can be restored for 7 days after deletion
 - A file manager: upload, download, edit, move and delete files, and restore deleted files for 7 days
+- PHP for each site: version 8.2 to 8.6, memory, upload and time limits, restart, and the error log
 - Sign-in with an authenticator app, an audit log, and an interface in English and Bangla
 
 ## What is missing
 
-FTP and SSH access for sites, cron jobs, email, and changing the PHP version.
+FTP and SSH access for sites, cron jobs, email, and choosing PHP extensions.
+
+Ubuntu 26.04 has only PHP 8.5. When you install another version in the panel, it comes from [packages.sury.org](https://packages.sury.org/php/).
 
 Backups to S3 storage are included but switched off, because they have not been tested on a real server yet. **Make your own backups and do not rely on these.**
 
