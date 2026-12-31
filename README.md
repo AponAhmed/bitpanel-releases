@@ -2,18 +2,51 @@
 
 BitPanel is a self-hosted server management panel. This repository holds only its installer and signed release files.
 
-**There is no release yet.** BitPanel is in development. Do not use it on a real server.
+> **This is an early test version. Do not use it for important websites yet.**
+
+## What works
+
+- PHP websites, each with its own Linux user and its own limits for CPU, memory, processes and disk space
+- Free HTTPS certificates from Let's Encrypt, renewed automatically
+- MariaDB databases, which can be restored for 7 days after deletion
+- Sign-in with an authenticator app, an audit log, and an interface in English and Bangla
+
+## What is missing
+
+Backups, a file manager, FTP and SSH access for sites, cron jobs, email, and changing the PHP version. **Make your own backups.**
+
+## What you need
+
+- A fresh server with Ubuntu 26.04 and nothing else on it
+- 2 GB of memory and 20 GB of disk space or more
+- A separate XFS disk or partition at `/srv`, with user and project quotas
+
+### Prepare /srv
+
+**Formatting erases the disk.** Use a new, empty disk and check its name twice. This example uses `/dev/vdb`.
+
+```bash
+lsblk -f                        # find the empty disk
+sudo wipefs --no-act /dev/vdb   # prints nothing when the disk is empty
+sudo apt-get install -y xfsprogs
+sudo mkfs.xfs -L srv /dev/vdb
+echo 'LABEL=srv /srv xfs defaults,uquota,pquota 0 2' | sudo tee -a /etc/fstab
+sudo systemctl daemon-reload
+sudo mount /srv
+```
+
+If the server has only one disk, choose "Custom storage layout" while you install Ubuntu. Make one ext4 partition for `/` and one XFS partition for `/srv`, then add `uquota,pquota` to the options of `/srv` in `/etc/fstab` and restart.
 
 ## Install
-
-When the first release is out, run this on a fresh Ubuntu 26.04 server:
 
 ```bash
 curl -fsSLO https://github.com/AponAhmed/bitpanel-releases/releases/latest/download/install.sh
 sudo bash install.sh
 ```
 
-The server needs at least 2 GB of memory, 20 GB of disk space, and a separate XFS disk or partition at `/srv` with user and project quotas. The installer checks this first and changes nothing if something is missing.
+It takes about 6 minutes, depending on your connection. The installer checks the server first and changes nothing if something is missing. At the end it prints the address of the panel and a setup token that is valid for 30 minutes.
+
+If Ubuntu's firewall (ufw) is on, the installer opens ports 80 and 443 for websites. It does not open the panel's port 8443, and prints the command that opens it for your own address only. If your provider has its own firewall, open the ports there too.
 
 ## Update or remove
 
@@ -22,8 +55,14 @@ sudo bitpanel-update
 sudo bitpanel-uninstall
 ```
 
-Removing the panel keeps your websites and databases.
+An update goes back to the old version if the new one does not start. Removing the panel keeps your websites and databases.
+
+If you lose your password or authenticator app, run `sudo bitpanel-reset-login EMAIL`.
 
 ## Signatures
 
-Every release has a `SHA256SUMS` file with an Ed25519 signature. The installer and updater check both, and install nothing if a check fails.
+Every release has a `SHA256SUMS` file with an Ed25519 signature. The installer and updater check both, and install nothing if a check fails. The public key is:
+
+```
+MCowBQYDK2VwAyEA6czFopGhDULbfJk5T/TWusj1VYQjnoDw1VZLN/3qWIw=
+```
