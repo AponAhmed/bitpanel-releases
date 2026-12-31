@@ -11,11 +11,13 @@ BitPanel is a self-hosted server management panel. This repository holds only it
 - MariaDB databases, which can be restored for 7 days after deletion
 - A file manager: upload, download, edit, move and delete files, and restore deleted files for 7 days
 - PHP for each site: version 8.2 to 8.6, memory, upload and time limits, restart, and the error log
+- Scheduled jobs: run a PHP file of a site or open one of its addresses at set times
+- SFTP for each site, with SSH keys only
 - Sign-in with an authenticator app, an audit log, and an interface in English and Bangla
 
 ## What is missing
 
-FTP and SSH access for sites, cron jobs, email, and choosing PHP extensions.
+A command line over SSH for sites, email, and choosing PHP extensions.
 
 Ubuntu 26.04 has only PHP 8.5. When you install another version in the panel, it comes from [packages.sury.org](https://packages.sury.org/php/).
 
@@ -52,7 +54,13 @@ sudo bash install.sh
 
 It takes about 6 minutes, depending on your connection. The installer checks the server first and changes nothing if something is missing. At the end it prints the address of the panel and a setup token that is valid for 30 minutes.
 
-If Ubuntu's firewall (ufw) is on, the installer opens ports 80 and 443 for websites. It does not open the panel's port 8443, and prints the command that opens it for your own address only. If your provider has its own firewall, open the ports there too.
+If Ubuntu's firewall (ufw) is on, the installer opens ports 80 and 443 for websites. It does not open the panel's port 8443, and prints the command that opens it for your own address only. SFTP uses port 2222, which is not opened either:
+
+```bash
+sudo ufw allow from YOUR-IP to any port 2222 proto tcp
+```
+
+If your provider has its own firewall, open the ports there too.
 
 ## Update or remove
 
