@@ -9,11 +9,14 @@ BitPanel is a self-hosted server management panel. This repository holds only it
 - PHP websites, each with its own Linux user and its own limits for CPU, memory, processes and disk space
 - Free HTTPS certificates from Let's Encrypt, renewed automatically
 - MariaDB databases, which can be restored for 7 days after deletion
+- A file manager: upload, download, edit, move and delete files, and restore deleted files for 7 days
 - Sign-in with an authenticator app, an audit log, and an interface in English and Bangla
 
 ## What is missing
 
-Backups, a file manager, FTP and SSH access for sites, cron jobs, email, and changing the PHP version. **Make your own backups.**
+FTP and SSH access for sites, cron jobs, email, and changing the PHP version.
+
+Backups to S3 storage are included but switched off, because they have not been tested on a real server yet. **Make your own backups and do not rely on these.**
 
 ## What you need
 
