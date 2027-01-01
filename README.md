@@ -7,7 +7,8 @@ BitPanel is a self-hosted server management panel. This repository holds only it
 ## What works
 
 - PHP websites, each with its own Linux user and its own limits for CPU, memory, processes and disk space
-- Free HTTPS certificates from Let's Encrypt, renewed automatically
+- Up to 20 domains for each site: more names, redirects to the main domain, and changing the main domain
+- Free HTTPS certificates from Let's Encrypt for each domain, renewed automatically
 - MariaDB databases, which can be restored for 7 days after deletion
 - A file manager: upload, download, edit, move and delete files, and restore deleted files for 7 days
 - PHP for each site: version 8.2 to 8.6, memory, upload and time limits, restart, and the error log
@@ -17,7 +18,7 @@ BitPanel is a self-hosted server management panel. This repository holds only it
 
 ## What is missing
 
-A command line over SSH for sites, email, and choosing PHP extensions.
+A command line over SSH for sites, email, choosing PHP extensions, wildcard domains, and using your own certificates.
 
 Ubuntu 26.04 has only PHP 8.5. When you install another version in the panel, it comes from [packages.sury.org](https://packages.sury.org/php/).
 
